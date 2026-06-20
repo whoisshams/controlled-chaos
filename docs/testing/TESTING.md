@@ -10,7 +10,7 @@ Testing strategies and how to run tests for both frontend and backend.
 
 ```bash
 # Navigate to frontend directory
-cd ReactFrontend/ChooseYourOwnAdventure
+cd frontend
 
 # Run all tests
 npm test

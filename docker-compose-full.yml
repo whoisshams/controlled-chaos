@@ -43,7 +43,7 @@ services:
   # Frontend Service
   frontend:
     build:
-      context: ./ReactFrontend/ChooseYourOwnAdventure
+      context: ./frontend
     container_name: textquest-frontend
     ports:
       - "80:80"

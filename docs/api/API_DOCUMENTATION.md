@@ -204,5 +204,5 @@ Uses MySQL 8.0 with Flyway migrations:
 - **V1__schema.sql** - Database schema
 - **V2__seed.sql** - Game content (scenes, choices)
 
-See `sql/GAME_DOCUMENTATION.md` for complete game flow.
+See `database/docs/GAME_DOCUMENTATION.md` for complete game flow.
 

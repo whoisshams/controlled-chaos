@@ -1,270 +1,183 @@
-# Specification Document
+# Controlled Chaos — Text Adventure Game
 
-Please fill out this document to reflect your team's project. This is a living document and will need to be updated regularly. You may also remove any section to its own document (e.g. a separate standards and conventions document), however you must keep the header and provide a link to that other document under the header.
+A full-stack, choose-your-own-adventure game built as a **team project** for **CS 506: Introduction to Software Engineering** at the **University of Wisconsin–Madison** (Fall 2025).
 
-Also, be sure to check out the Wiki for information on how to maintain your team's requirements.
+Players explore a branching story, make decisions that affect health and inventory, and navigate an interactive SVG story map — all powered by a React frontend, Spring Boot REST API, and MySQL database.
 
-## TeamName
+---
 
-<!--The name of your team.-->
-Controlled Chaos
+## About the Project
 
-### Project Abstract
+**Controlled Chaos** is an interactive text-based adventure game where every choice shapes the outcome. Players read story scenes, pick from branching paths, manage an HP bar and inventory, and track their progress on a live scene graph. The game supports multiple endings, flag-gated choices (e.g. needing a torch to enter a cave), and server-side state so player progress cannot be tampered with in the browser.
 
-<!--A one paragraph summary of what the software will do.-->
+This repository is the complete monorepo: frontend, backend, database migrations, Docker deployment, and project documentation.
 
-This software will provide the user with an intereactive **text-based** choose your own adventure style game, it will prompt the user to make decisions and return reactions or consequences depending on the input of the user, allowing them to create their own unique experience. The user will be directed through various in game places, discussions, possible actions they can take, etc. There will be many different possible ending for the user to find!
+---
 
-The user will make most of their choices through a 2 choice system, where their input places them within a unique scenario. The user will have an hp bar, inventory, as well as a map to help them on their adventure.
+## Team & Agile Development
 
-<!-- This is an example paragraph written in markdown. You can use *italics*, **bold**, and other formatting options. You can also <u>use inline html</u> to format your text. The example sections included in this document are not necessarily all the sections you will want, and it is possible that you won't use all the one's provided. It is your responsibility to create a document that adequately conveys all the information about your project specifications and requirements. -->
+This was a **six-person team project** developed over the semester using **Agile and Scrum** practices as required by the course:
 
-<!-- Please view this file's source to see `comments` with guidance on how you might use the different sections of this document.  -->
+- **Sprint-based delivery** — work was planned and shipped in timed sprints (Sprint 0 through Sprint 3)
+- **Scrum ceremonies** — regular standups, sprint planning, reviews, and retrospectives
+- **Rotating roles** — Scrum Master and Product Owner responsibilities rotated each sprint so every member experienced both technical and product leadership
+- **User stories & backlog** — features were broken into stories, prioritized, and tracked through the sprint backlog
+- **Continuous integration** — GitLab CI runs backend tests and frontend lint/build on each push
 
-### Customer
+| Sprint   | Scrum Master | Product Owner |
+| -------- | ------------ | ------------- |
+| Sprint 0/1 | Will       | Sreekar       |
+| Sprint 2   | Rishabh    | Yasir         |
+| Sprint 3   | Zhiwei     | Shams         |
 
-The customer that may use this software is someone that enjoys text-based activities, they may be a big fan of reading but want to make it more interesting by chosing their own outcomes. The customer will see that they are provided with many paths to take, decisions to make, and flexibility in what they wish to do within the software.
+---
 
-<!--A brief description of the customer for this software, both in general (the population who might eventually use such a system) and specifically for this document (the customer(s) who informed this document). Every project will have a customer from the CS506 instructional staff. Requirements should not be derived simply from discussion among team members. Ideally your customer should not only talk to you about requirements but also be excited later in the semester to use the system.-->
+## Features
 
-### Specification
+- **Branching narrative** — scenes and choices stored in the database, not hardcoded in the UI
+- **Health system** — HP tracked server-side with visual health bar feedback
+- **Inventory & flags** — collect items (torch, key, map, etc.) that unlock new choices
+- **Interactive story map** — SVG scene graph with nodes, edges, and current-location highlighting
+- **Multiple endings** — terminal scenes mark story conclusions
+- **REST API** — clean separation between React UI and Spring Boot game logic
+- **Dockerized deployment** — full stack runs with a single `docker-compose` command
 
-<!--A detailed specification of the system. UML, or other diagrams, such as finite automata, or other appropriate specification formalisms, are encouraged over natural language.-->
+---
 
-<!--Include sections, for example, illustrating the database architecture (with, for example, an ERD).-->
+## Tech Stack
 
-<!--Included below are some sample diagrams, including some example tech stack diagrams.-->
-
-#### Technology Stack
-
-<!-- Here are some sample technology stacks that you can use for inspiration: -->
-
-<!-- >```mermaid
-flowchart RL
-subgraph Front End
-	A(Javascript: React)
-end
-	
-subgraph Back End
-	B(Python: Django with \nDjango Rest Framework)
-end
-	
-subgraph Database
-	C[(MySQL)]
-end
-
-A <->|"REST API"| B
-B <->|Django ORM| C
-```
---->
-
-<!-- ```mermaid
-flowchart RL
-subgraph Front End
-	A(Javascript: Vue)
-end
-	
-subgraph Back End
-	B(Python: Flask)
-end
-	
-subgraph Database
-	C[(MySQL)]
-end
-
-A <- ->|"REST API"| B
-B <- ->|SQLAlchemy| C
-``` -->
-
-<!-- ```mermaid
-flowchart RL
-subgraph Front End
-	A(Javascript: Vue)
-end
-	
-subgraph Back End
-	B(Javascript: Express)
-end
-	
-subgraph Database
-	C[(MySQL)]
-end
-
-A <- ->|"REST API"| B
-B <- -> C
-``` -->
+| Layer      | Technologies |
+| ---------- | ------------ |
+| Frontend   | React 19, Vite, React Bootstrap, Vitest |
+| Backend    | Java 17, Spring Boot 3, Spring Data JPA, Gradle |
+| Database   | MySQL 8.0 |
+| DevOps     | Docker, Docker Compose, Nginx, GitLab CI |
 
 ```mermaid
-flowchart RL
-subgraph Front End
-	A(React, JS, CSS, HTML)
-end
-	
-subgraph Back End
-	B(Java: SpringBoot)
-end
-	
-subgraph Database
-	C[(MySQL), Docker]
-end
-
-A <-->|HTTP| B
-B <--> C
+flowchart LR
+    subgraph Client
+        A[React + Vite]
+    end
+    subgraph Server
+        B[Spring Boot REST API]
+    end
+    subgraph Data
+        C[(MySQL)]
+    end
+    A <-->|HTTP / REST| B
+    B <--> C
 ```
 
-<!-- ```mermaid
-flowchart RL
-subgraph Front End
-	A(Mobile App)
-end
-	
-subgraph Back End
-	B(Python: Django)
-end
-	
-subgraph Database
-	C[(MySQL)]
-end
-
-A <- ->|REST API| B
-B <- ->|Django ORM| C
-``` -->
-
-
-
-<!-- #### Database
-
-```mermaid
 ---
-title: Sample Database ERD for an Order System
+
+## Architecture
+
+The app follows a classic **three-tier architecture** deployed via Docker Compose:
+
+![System architecture diagram](assets/architecture-diagram.png)
+
+1. **Frontend** (`frontend/`) — React components handle UI only: story text, choices, health bar, inventory, and SVG map. Nginx serves the built app and proxies `/api/*` to the backend.
+2. **Backend** (`api/`) — Spring Boot owns game logic, session management, and choice validation through `GameController` and `ItemController`.
+3. **Database** (`database/`) — MySQL stores scenes, choices, items, and per-player session state (`flags_json`). Schema and seed data are applied on first startup via `V1__schema.sql` and `V2__seed.sql`.
+
+**Key gameplay flow:** when a player clicks a choice, the frontend sends `POST /api/game/session/{id}/choice/{choiceId}`. The backend validates the choice, updates health/inventory flags, advances the scene, persists to the database, and returns the new scene as JSON.
+
+See [Architecture](docs/architecture/ARCHITECTURE.md) and [API Documentation](docs/api/API_DOCUMENTATION.md) for full details.
+
 ---
-erDiagram
-    Customer ||--o{ Order : "placed by"
-    Order ||--o{ OrderItem : "contains"
-    Product ||--o{ OrderItem : "included in"
 
-    Customer {
-        int customer_id PK
-        string name
-        string email
-        string phone
-    }
+## Project Structure
 
-    Order {
-        int order_id PK
-        int customer_id FK
-        string order_date
-        string status
-    }
-
-    Product {
-        int product_id PK
-        string name
-        string description
-        decimal price
-    }
-
-    OrderItem {
-        int order_item_id PK
-        int order_id FK
-        int product_id FK
-        int quantity
-    }
-``` -->
-
-<!-- #### Class Diagram
-
-```mermaid
----
-title: Sample Class Diagram for Animal Program
----
-classDiagram
-    class Animal {
-        - String name
-        + Animal(String name)
-        + void setName(String name)
-        + String getName()
-        + void makeSound()
-    }
-    class Dog {
-        + Dog(String name)
-        + void makeSound()
-    }
-    class Cat {
-        + Cat(String name)
-        + void makeSound()
-    }
-    class Bird {
-        + Bird(String name)
-        + void makeSound()
-    }
-    Animal <|-- Dog
-    Animal <|-- Cat
-    Animal <|-- Bird
-``` -->
-
-#### Flowchart
-
-```mermaid
----
-title: Sample Program Flowchart
----
-graph TD;
-    Start([Start]) --> Input_Data[/Input Data/];
-    Input_Data --> Process_Data[Process Data];
-    Process_Data --> Validate_Data{Validate Data};
-    Validate_Data -->|Valid| Process_Valid_Data[Process Valid Data];
-    Validate_Data -->|Invalid| Error_Message[/Error Message/];
-    Process_Valid_Data --> Analyze_Data[Analyze Data];
-    Analyze_Data --> Generate_Output[Generate Output];
-    Generate_Output --> Display_Output[/Display Output/];
-    Display_Output --> End([End]);
-    Error_Message --> End;
+```
+Text_based_game/
+├── frontend/          # React + Vite app
+├── api/               # Spring Boot REST API
+├── database/
+│   ├── migrations/    # Schema and seed SQL
+│   └── docs/          # Game flow documentation
+├── docs/              # Architecture, testing, Docker, research
+├── assets/            # Architecture diagram, team logo, design artifacts
+├── docker-compose-full.yml
+└── Dockerfile.db
 ```
 
-<!--  #### Behavior
-
-```mermaid
 ---
-title: Sample State Diagram For Coffee Application
+
+## Getting Started
+
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/)
+- For local development without Docker: Node.js 20+, Java 17+, MySQL 8.0
+
+### Run with Docker (recommended)
+
+```bash
+docker-compose -f docker-compose-full.yml up --build
+```
+
+| Service  | URL |
+| -------- | --- |
+| Frontend | http://localhost |
+| API      | http://localhost:8080 |
+
+### Run locally (development)
+
+```bash
+# Database — use Docker or a local MySQL instance
+docker-compose -f docker-compose-full.yml up db
+
+# Backend
+cd api && ./gradlew bootRun
+
+# Frontend
+cd frontend && npm install && npm run dev
+```
+
+The Vite dev server proxies `/api` requests to `http://localhost:8080`.
+
+See [Docker Setup Guide](docs/docker/DOCKER.md) and [Testing Guide](docs/testing/TESTING.md) for more.
+
 ---
-stateDiagram
-    [*] - -> Ready
-    Ready - -> Brewing : Start Brewing
-    Brewing - -> Ready : Brew Complete
-    Brewing - -> WaterLowError : Water Low
-    WaterLowError - -> Ready : Refill Water
-    Brewing - -> BeansLowError : Beans Low
-    BeansLowError - -> Ready : Refill Beans
-``` -->
 
-<!-- #### Sequence Diagram
+## Individual Contributions (Shams)
 
-```mermaid
-sequenceDiagram
+I contributed across frontend, infrastructure, and data design — always in collaboration with teammates who owned the Spring Boot services, game logic, and story seed content. I also served as **Product Owner in Sprint 3**, prioritizing the backlog and aligning the team on requirements.
 
-participant ReactFrontend
-participant DjangoBackend
-participant MySQLDatabase
+### Initial React layout (`AppLayout.jsx`)
 
-ReactFrontend ->> DjangoBackend: HTTP Request (e.g., GET /api/data)
-activate DjangoBackend
+Built the first version of the main game screen using React Bootstrap: a **sidebar column** (scene title, inventory, story map) and a **main column** (story text and choice buttons). Set up the shared state pattern — `sceneInfo` and `inventory` in `AppLayout`, passed down via props, updated via callbacks (`onSceneChange`, `handleInventory`) — and defined the shared theme so the UI stayed consistent.
 
-DjangoBackend ->> MySQLDatabase: Query (e.g., SELECT * FROM data_table)
-activate MySQLDatabase
+### SVG story map (`StoryMap.jsx`)
 
-MySQLDatabase - ->> DjangoBackend: Result Set
-deactivate MySQLDatabase
+Implemented the interactive scene graph. Fetches node/edge data from `GET /api/game/story-map` and renders **SVG elements**: labeled rectangle nodes, directed edges with arrow markers, and a pulse highlight on the player's current location. Edges are styled differently for health changes and flag-gated paths.
 
-DjangoBackend - ->> ReactFrontend: JSON Response
-deactivate DjangoBackend
-``` -->
+### Database schema design
 
-### Standards & Conventions
+Helped design the core MySQL schema, modeling the story as a **graph in relational tables**: `scenes` (nodes), `choices` (edges with `requires_flag` / `sets_flag`), and `game_sessions` (player position + `flags_json` for health and inventory). Teammates implemented the JPA entities, repositories, and seed data on top of this schema.
 
-<!--This is a link to a seperate coding conventions document / style guide-->
-[Style Guide & Conventions](STYLE.md)
+### Docker configuration and deployment
 
-## Docker
+Contributed to **`docker-compose-full.yml`** (MySQL + Spring Boot + Nginx frontend on a shared network with DB health checks), **`Dockerfile.db`** (auto-initialize schema/seed on first startup), and the **Nginx reverse proxy** so the frontend calls `/api/...` without hardcoded backend URLs. This gave the whole team a one-command local environment.
 
-This project uses Docker for easy setup and deployment. See [DOCKER.md](DOCKER.md) for instructions on how to run the application using Docker.
+---
+
+## Documentation
+
+| Document | Description |
+| -------- | ----------- |
+| [Architecture](docs/architecture/ARCHITECTURE.md) | System design and data flow |
+| [API Documentation](docs/api/API_DOCUMENTATION.md) | REST endpoint reference |
+| [Frontend Components](docs/frontend/FRONTEND_COMPONENTS.md) | React component overview |
+| [Docker Setup](docs/docker/DOCKER.md) | Container deployment guide |
+| [Testing](docs/testing/TESTING.md) | Frontend and backend test instructions |
+| [Style Guide](docs/conventions/STYLE.md) | Coding conventions |
+| [Game Documentation](database/docs/GAME_DOCUMENTATION.md) | Scene and choice reference |
+
+---
+
+## Course Context
+
+**CS 506: Introduction to Software Engineering** — University of Wisconsin–Madison, Fall 2025.
+
+The course emphasizes real-world software engineering practices: team collaboration, Agile/Scrum methodology, requirements gathering, full-stack implementation, testing, and deployment. This project was our team's semester deliverable, built from specification through working software.
